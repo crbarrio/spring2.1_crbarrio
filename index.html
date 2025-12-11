@@ -9,7 +9,7 @@
     <style>
         body {
             margin: 2rem;
-            max-width: 1200px;
+            max-width: 1300px;
             font-size: large;
         }
 
@@ -300,29 +300,29 @@ let ObjetoUsuario = {...objetoUsuario1, ...objetoUsuario2}
 <p>Map: Teniu un array de números [1, 2, 3, 4]. Crea una nova array que contingui el quadrat de cada número.</p>
 <pre>
 let arrayNum = [1, 2, 3, 4];
-let cuadrados = arrayNum.map(value => value * value);
+const cuadrados = array => array.map(value => value * value);
 
 </pre>
-<button onclick="console.log(cuadrados)">console.log(cuadrados)</button>
+<button onclick="console.log(cuadrados(arrayNum))">cuadrados(arrayNum)</button>
 <hr>
 
 <h3>Ejercicio 1.5.2</h3>
 <p>Filter: Teniu una array de números [1, 2, 3, 4]. Crea una nova array que només contingui els números parells.</p>
 <pre>
-let pares = arrayNum.filter(value => value % 2 == 0)
+const pares = array => array.filter(value => value % 2 == 0)
 
 </pre>
-<button onclick="console.log(pares)">console.log(pares)</button>
+<button onclick="console.log(pares(arrayNum))">console.log(pares(arrayNum))</button>
 <hr>
 
 <h3>Ejercicio 1.5.3</h3>
 <p>Find: Teniu una array de números [1, 10 , 8, 11]. Utilitza la funció find per a trobar el primer número que és major a 10.</p>
 <pre>
 let arrayNum2 = [1, 10 , 8, 11]
-const findNum2 = arrayNum2.find(value => value > 10);
+const mayorDiez = array => array.find(value => value > 10);
 
 </pre>
-<button onclick="console.log(findNum2)">findNum2</button>
+<button onclick="console.log(mayorDiez(arrayNum2))">mayorDiez(arrayNum2)</button>
 <hr>
 
 <h3>Ejercicio 1.5.4</h3>
@@ -330,19 +330,21 @@ const findNum2 = arrayNum2.find(value => value > 10);
 <pre>
 
 let arrayNum3 = [13, 7, 8, 21]
-const findNum3 = arrayNum3.reduce((total, value) => total + value, 0);
+const sumarArray = array => array.reduce((total, value) => total + value, 0);
 
 </pre>
-<button onclick="console.log(findNum3)">findNum3</button>
+<button onclick="console.log(sumarArray(arrayNum3))">sumarArray(arrayNum3)</button>
 <hr>
 
 <h3>Ejercicio 1.5.5</h3>
-<p>Donat un array "[ 1, 3, 7, 10 ,15, 17, 11, 5, 8, 12, 9 ]", crea una funció en una sola línia que faci el següent:</p>
+<p>Donat un array "[ 1, 3, 7, 10 ,15, 17, 11, 5, 8, 12, 9 ]", crea una funció en una sola línia que faci el següent:
+    <br> - Filtra els nombres majors o iguals a 10.
+    <br> - Multiplica cada nombre filtrat per 2.
+    <br> - Calcula la suma dels nombres filtrats i multiplicats per 2.
+    <br> - La funció ha de retornar el resultat de la suma.
+</p>
 <pre>
-// - Filtra els nombres majors o iguals a 10.
-// - Multiplica cada nombre filtrat per 2.
-// - Calcula la suma dels nombres filtrats i multiplicats per 2.
-// - La funció ha de retornar el resultat de la suma.
+
 
 let arrayNum4 = [ 1, 3, 7, 10 ,15, 17, 11, 5, 8, 12, 9 ]
 const transformarArray = array => array.filter(value => value >= 10).map(value => value * 2).reduce((total, value) => total + value, 0)
@@ -355,46 +357,58 @@ const transformarArray = array => array.filter(value => value >= 10).map(value =
 <p>Every / Some: Usa every i some per a determinar si tots o alguns dels elements de l'array [11, 12, 13, 14] són majors que 10, respectivament</p>
 <pre>
 let arrayNum5 = [11, 12, 13, 14]
-console.log(arrayNum5.every(element => element > 10), arrayNum5.some(element => element > 10))
+const every = array => array.every(element => element > 10);
+const some = array => array.some(element => element > 10);
 
 </pre>
+<button onclick="console.log(every(arrayNum5))">every(arrayNum5)</button>
+<button onclick="console.log(some(arrayNum5))">some(arrayNum5)</button>
 <hr>
+
 <h3>Ejercicio 1.6.1</h3>
 <p>forEach: Teniu una array de noms. Utilitza forEach per a imprimir cada nom a la consola: let noms = ['Anna', 'Bernat', 'Clara'];</p>
 <pre>
 let noms = ['Anna', 'Bernat', 'Clara']
-noms.forEach(nom => console.log(nom))
+const printNoms = noms => noms.forEach(nom => console.log(nom))
 
 </pre>
+<button onclick="printNoms(noms)">printNoms(noms)</button>
 <hr>
 <h3>Ejercicio 1.6.2</h3>
 <p>for-of: Teniu una array de noms. Utilitza un bucle for-of per a imprimir cada nom a la consola: let noms = ['Anna', 'Bernat', 'Clara'];</p>
 <pre>
-for (const nom of noms) {
-    console.log(nom)
+const printNomForOf = () => {
+    for (const nom of noms) {
+        console.log(nom)
+    }
 }
 
 </pre>
+<button onclick="printNomForOf(noms)">printNomForOf(noms)</button>
 <hr>
+
 <h3>Ejercicio 1.6.3</h3>
 <p>filter: Teniu una array de números. Utilitza filter per a crear una nova array que només contingui els números parells. let numeros = [1, 2, 3, 4, 5, 6];</p>
 <pre>
 let numeros = [1, 2, 3, 4, 5, 6]
-let numerosPares = numeros.filter(e => e % 2 == 0)
-console.log(numerosPares)
+const numerosPares = array => array.filter(e => e % 2 == 0)
 
 </pre>
+<button onclick="console.log(numerosPares(numeros))">numerosPares(numeros)</button>
 <hr>
 <h3>Ejercicio 1.6.4</h3>
 <p>for-in: Teniu un objecte amb parells clau-valor: let obj = { nom: Ona, edat: 25, ciutat: 'Barcelona' }; Utilitza un bucle for-in per a imprimir a la consola cada clau i el seu valor corresponent.</p>
 <pre>
 let obj = { nom: 'Ona', edat: 25, ciutat: 'Barcelona' }
 
-for (const key in obj) {
-    console.log(key, obj[key])
+const printKeyValue = obj => {
+    for (const key in obj) {
+        console.log(key, obj[key])
+    }
 }
 
 </pre>
+<button onclick="printKeyValue(obj)">printKeyValue(obj)</button>
 <hr>
 <h3>Ejercicio 1.6.5</h3>
 <p>for-of amb break: Teniu una array de números. Utilitza un bucle for-of per a imprimir a la consola els números fins a trobar el número 5, llavors atura el bucle: let numeros = [1, 2, 3, 4, 5, 6];</p>

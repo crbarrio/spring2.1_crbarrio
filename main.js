@@ -199,25 +199,25 @@ let ObjetoUsuario = {...objetoUsuario1, ...objetoUsuario2}
 // Map: Teniu un array de números [1, 2, 3, 4]. Crea una nova array que contingui el quadrat de cada número.
 
 let arrayNum = [1, 2, 3, 4];
-let cuadrados = arrayNum.map(value => value * value);
+const cuadrados = array => array.map(value => value * value);
 
 
 // Ejercicio 1.5.2
 // Filter: Teniu una array de números [1, 2, 3, 4]. Crea una nova array que només contingui els números parells.
 
-let pares = arrayNum.filter(value => value % 2 == 0)
+const pares = array => array.filter(value => value % 2 == 0)
 
 // Ejercicio 1.5.3
 // Find: Teniu una array de números [1, 10 , 8, 11]. Utilitza la funció find per a trobar el primer número que és major a 10.
 
 let arrayNum2 = [1, 10 , 8, 11]
-const findNum2 = arrayNum2.find(value => value > 10);
+const mayorDiez = array => array.find(value => value > 10);
 
 // Ejercicio 1.5.4
 // Reduce: Teniu una array de números [13, 7, 8, 21]. Fes servir la funció reduce per a calcular la suma total dels números.
 
 let arrayNum3 = [13, 7, 8, 21]
-const findNum3 = arrayNum3.reduce((total, value) => total + value, 0);
+const sumarArray = array => array.reduce((total, value) => total + value, 0);
 
 // Ejercicio 1.5.5
 // Donat un array "[ 1, 3, 7, 10 ,15, 17, 11, 5, 8, 12, 9 ]", crea una funció en una sola línia que faci el següent:
@@ -233,36 +233,42 @@ const transformarArray = array => array.filter(value => value >= 10).map(value =
 // Ejercicio 1.5.6
 // Every / Some: Usa every i some per a determinar si tots o alguns dels elements de l'array [11, 12, 13, 14] són majors que 10, respectivament
 let arrayNum5 = [11, 12, 13, 14]
-// console.log(arrayNum5.every(element => element > 10), arrayNum5.some(element => element > 10))
+const every = array => array.every(element => element > 10);
+const some = array => array.some(element => element > 10);
 
 
 // Ejercicio 1.6.1
 // forEach: Teniu una array de noms. Utilitza forEach per a imprimir cada nom a la consola: let noms = ['Anna', 'Bernat', 'Clara'];
 
 let noms = ['Anna', 'Bernat', 'Clara']
-// noms.forEach(nom => console.log(nom))
+const printNoms = noms => noms.forEach(nom => console.log(nom))
 
 // Ejercicio 1.6.2
 // for-of: Teniu una array de noms. Utilitza un bucle for-of per a imprimir cada nom a la consola: let noms = ['Anna', 'Bernat', 'Clara'];
-// for (const nom of noms) {
-//     console.log(nom)
-// }
+
+const printNomForOf = array => {
+    for (const nom of array) {
+        console.log(nom)
+    }
+}
 
 // Ejercicio 1.6.3
 // filter: Teniu una array de números. Utilitza filter per a crear una nova array que només contingui els números parells. let numeros = [1, 2, 3, 4, 5, 6];
 
 let numeros = [1, 2, 3, 4, 5, 6]
-let numerosPares = numeros.filter(e => e % 2 == 0)
-// console.log(numerosPares)
+const numerosPares = array => array.filter(e => e % 2 == 0)
+
 
 // Ejercicio 1.6.4
 // for-in: Teniu un objecte amb parells clau-valor: let obj = { nom: Ona, edat: 25, ciutat: 'Barcelona' }; Utilitza un bucle for-in per a imprimir a la consola cada clau i el seu valor corresponent.
 
 let obj = { nom: 'Ona', edat: 25, ciutat: 'Barcelona' }
 
-// for (const key in obj) {
-//     console.log(key, obj[key])
-// }
+const printKeyValue = obj => {
+    for (const key in obj) {
+        console.log(`${key}: ${obj[key]}`)
+    }
+}
 
 // Ejercicio 1.6.5
 // for-of amb break: Teniu una array de números. Utilitza un bucle for-of per a imprimir a la consola els números fins a trobar el número 5, llavors atura el bucle: let numeros = [1, 2, 3, 4, 5, 6];
