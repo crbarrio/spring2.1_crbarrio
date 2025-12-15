@@ -1,0 +1,38 @@
+body {
+    padding: 3rem;
+    font-size: large;
+    width: 1200px;
+    margin: auto;
+}
+
+
+#resultDiv {
+    flex: 1;
+    padding: 1rem;
+    min-height: 10rem;
+    font-style: italic;
+}
+
+.ejercicio {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    display: none;
+} 
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin: 2rem;
+}
+
+pre {
+    background-color: rgb(204, 204, 204);
+    border-radius: 5px;
+    padding: 1rem;
+}
+
+button {
+    padding: 0.4rem;
+    
+}

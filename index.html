@@ -5,558 +5,594 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="auth" content="Carlos Ramirez">
     <title>Ejercicios Spring 2.1</title>
-
-    <style>
-        body {
-            margin: 2rem;
-            max-width: 1300px;
-            font-size: large;
-        }
-
-        hr {
-            margin: 2rem 0;
-        }
-        pre {
-            background-color: rgb(204, 204, 204);
-            border-radius: 5px;
-            padding: 1rem;
-        }
-        button {
-            padding: 0.4rem;
-            
-        }
-    </style>
+    <link rel="stylesheet" href="./styles.css">
 </head>
 
 <body>
-<h3>Ejercicio 1.1.1</h3>
-<p>Conversió de funcions: Tens una funció add que accepta dos paràmetres i retorna la seva suma. Converteix-la en una funció de fletxa. Per exemple: function add(a, b) {return a + b;}.</p>
-<pre>
-const add = (a, b) => {
-    if (isNaN(a) || isNaN(b)) return errNum;
-    return a + b;
-}
 
-</pre>
-<button onclick="console.log(add(4,6))">add(4,6)</button>
-<hr>
 
-<h3>Ejercicio 1.1.2</h3>
-<p>Funció de fletxa sense paràmetres: Crea una funció de fletxa anomenada randomNumber que no necessiti paràmetres i que retorni un número aleatori entre 0 i 100.</p>
-<pre>
-const random = () => Math.floor(Math.random() * 101);
-</pre>
-<button onclick="console.log(random())">random()</button>
-<hr>
-<h3>Ejercicio 1.1.3</h3>
-<p>Ús de 'this' en les funcions de fletxa: Crea una classe person que tingui una propietat name i una funció greet que utilitzi una funció de fletxa. La funció ha d'imprimir una salutació que inclogui el nom de la persona. Per exemple: console.log(Hola, ${this.name});.</p>
-<pre>
-class Person {
-    constructor(name) {
-        this.name = name
+<div class="ejercicio">
+        <h3>Ejercicio 1.1.1</h3>
+    <p>Conversió de funcions: Tens una funció add que accepta dos paràmetres i retorna la seva suma. Converteix-la en una funció de fletxa. Per exemple: function add(a, b) {return a + b;}.</p>
+    <pre>
+    const add = (a, b) => {
+        if (isNaN(a) || isNaN(b)) return errNum;
+        return a + b;
+    }
+    </pre>
+    <button onclick="showResult(add(4,6))">add(4,6)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.1.2</h3>
+    <p>Funció de fletxa sense paràmetres: Crea una funció de fletxa anomenada randomNumber que no necessiti paràmetres i que retorni un número aleatori entre 0 i 100.</p>
+    <pre>
+    const random = () => Math.floor(Math.random() * 101);
+    </pre>
+    <button onclick="showResult(random())">random()</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.1.3</h3>
+    <p>Ús de 'this' en les funcions de fletxa: Crea una classe person que tingui una propietat name i una funció greet que utilitzi una funció de fletxa. La funció ha d'imprimir una salutació que inclogui el nom de la persona. Per exemple: console.log(Hola, ${this.name});.</p>
+    <pre>
+    class Person {
+        constructor(name) {
+            this.name = name
+        }
+
+        greet = () => `Hola, ${this.name}`
     }
 
-    greet = () => `Hola, ${this.name}`
-}
+    let persona1 = new Person('Carlos');
 
-let persona1 = new Person('Carlos');
+    </pre>
+    <button onclick="showResult(persona1.greet())">persona1.greet()</button>
+</div>
 
-</pre>
-<button onclick="console.log(persona1.greet())">persona1.greet()</button>
-<hr>
+<div class="ejercicio">
+    <h3>Ejercicio 1.1.4</h3>
+    <p>Funció de fletxa dins d'un loop: Crea una funció anomenada printNumbers que accepti un array de números i utilitzi un loop for per imprimir cada número a la consola utilitzant una funció de fletxa.</p>
+    <pre>
+    const printNumbers = array => {
+        
+        if (!isArryNum(array)) return console.log(errArrNum)
 
-<h3>Ejercicio 1.1.4</h3>
-<p>Funció de fletxa dins d'un loop: Crea una funció anomenada printNumbers que accepti un array de números i utilitzi un loop for per imprimir cada número a la consola utilitzant una funció de fletxa.</p>
-<pre>
-const printNumbers = array => {
-    
-    if (!isArryNum(array)) return console.log(errArrNum)
-
-    array.forEach(element => {
-        console.log(element)   
-    });
-}
-
-</pre>
-<button onclick="printNumbers([12, 13, 76])">printNumbers([12, 13, 76])</button>
-<button onclick="printNumbers(['doce', 13, 76])">printNumbers(['doce', 13, 76])</button>
-<button onclick="printNumbers(3)">printNumbers(3)</button>
-<hr>
-
-<h3>Ejercicio 1.2.1</h3>
-<p>Operador ternari bàsic: Escriu una funció potConduir que accepti l'edat com a paràmetre i utilitzi l'operador ternari per determinar si l'usuari pot conduir. Si l'edat és 18 o més, ha de retornar 'Pots conduir'. Si no, ha de retornar 'No pots conduir'.</p>
-<pre>
-const potConduir = edad => {
-    if (isNaN(edad) || edad < 0) return errNum;
-    return edad >= 18 ? 'Pots conduir' : 'No pots conduir';
-}
-
-</pre>
-<button onclick="console.log(potConduir(21))">potConduir(21)</button>
-<button onclick="console.log(potConduir(13))">potConduir(13)</button>
-<button onclick="console.log(potConduir('doce'))">potConduir('doce')</button>
-<button onclick="console.log(potConduir(-2))">potConduir(-2)</button>
-<hr>
-
-<h3>Ejercicio 1.2.2</h3>
-<p>Ús amb operadors de comparació: Escriu una expressió que utilitzi l'operador ternari per determinar quin dels dos nombres donats (num1 i num2) és més gran. Si num1 és més gran, retorna 'num1 és més gran'. Si no, retorna 'num2 és més gran'.</p>
-<pre>
-const mesGran = (num1, num2) => {
-    if (isNaN(num1) || isNaN(num2)) return errNum;
-    return num1 > num2 ? `${num1} es más grande` : num1 == num2 ? `Los números son iguales` : `${num2} es más grande`;
-}
-
-</pre>
-<button onclick="console.log(mesGran(8, 76))">mesGran(8, 76)</button>
-<button onclick="console.log(mesGran(8, 8))">mesGran(8, 8)</button>
-<button onclick="console.log(mesGran(2, -3))">mesGran(2, -3)</button>
-<button onclick="console.log(mesGran('w', 3))">mesGran('w', 3)</button>
-<hr>
-
-<h3>Ejercicio 1.2.3</h3>
-<p>Ús enllaçat d'operadors ternaris: Escriu una expressió que utilitzi enllaços d'operadors ternaris per determinar si un número és positiu, negatiu o zero. Operador ternari amb funcions: Crea una funció trobarMaxim que accepti tres paràmetres (a, b, c) i utilitzi l'operador ternari per determinar el valor màxim.</p>
-<pre>
-const trobarMaxim = (a, b, c) => {
-    if (isNaN(a) || isNaN(b) || isNaN(c)) return errNum;
-    return a > b ? a > c ? a : c : b > c ? b : c
-}
-
-
-</pre>
-<button onclick="console.log(trobarMaxim(1, 2, 3))">trobarMaxim(1, 2, 3)</button>
-<button onclick="console.log(trobarMaxim(5, 2, 8))">trobarMaxim(5, 2, 8)</button>
-<button onclick="console.log(trobarMaxim(1, -4, 2))">trobarMaxim(1, -4, 2)</button>
-<button onclick="console.log(trobarMaxim('dos', 2, 3))">trobarMaxim('dos', 2, 3)</button>
-<hr>
-
-<h3>Ejercicio 1.2.4</h3>
-<p>Operador ternari dins un bucle: Escriu una funció parOImpar que accepti un array de números i utilitzi un bucle per a recórrer l'array. Dins del bucle, utilitza l'operador ternari per a determinar si cada número és parell o imparell.</p>
-<pre>
-const parOImpar = arrNum => {
-
-    if (!isArryNum(arrNum)) return errArrNum
-
-    let arrayResult = [];
-
-    for (let i = 0; i < arrNum.length; i++) {
-        const element = arrNum[i];
-        let resultado = element % 2 == 0 ? element + ' -> Par' : element + ' -> Impar'
-        arrayResult.push(resultado)
+        array.forEach(element => {
+            console.log(element)   
+        });
     }
 
-    return arrayResult;
-}
+    </pre>
+    <button onclick="printNumbers([12, 13, 76])">printNumbers([12, 13, 76])</button>
+    <button onclick="printNumbers(['doce', 13, 76])">printNumbers(['doce', 13, 76])</button>
+    <button onclick="printNumbers(3)">printNumbers(3)</button>
+</div>
 
-</pre>
-<button onclick="console.log(parOImpar([1, 2, 3, 4, -6, 0, 33]))">parOImpar([1, 2, 3, 4, -6, 0, 33])</button>
-<button onclick="console.log(parOImpar(23))">parOImpar(23)</button>
-<button onclick="console.log(parOImpar([1, 'dos', 3, 4, -6, 0, 33]))">parOImpar([1, 'dos', 3, 4, -6, 0, 33])</button>
-
-<hr>
-
-<h3>Ejercicio 1.3.1</h3>
-<p>Callback bàsic: Escriu una funció anomenada processar que accepti dos paràmetres: un nombre i una funció de callback. La funció processar ha d'invocar la funció de callback, passant el nombre com a paràmetre.</p>
-<pre>
-const processar = (num, callback) => callback(num);
-
-</pre>
-<button onclick="console.log(processar(3, potConduir))">processar(3, potConduir)</button>
-<button onclick="console.log(processar(21, potConduir))">processar(21, potConduir)</button>
-<button onclick="console.log(processar('treinta', potConduir))">processar('treinta', potConduir)</button>
-<hr>
-
-<h3>Ejercicio 1.3.2</h3>
-<p>Callbacks amb operacions matemàtiques: Escriu una funció calculadora que accepti tres paràmetres: dos nombres i una funció de callback. La funció calculadora ha d'invocar la funció de callback amb els dos nombres com a paràmetres. Després, crida calculadora amb una funció que faci la suma dels dos nombres.</p>
-<pre>
-const calculadora = (num1, num2, callback) => {
-    if (isNaN(num1) || isNaN(num2)) return errNum;
-    return callback(num1, num2)
-}
-
-</pre>
-<button onclick="console.log(calculadora(2, 3, add))">calculadora(2, 3, add)</button>
-<button onclick="console.log(calculadora('dos', 3, add))">calculadora('dos', 3, add)</button>
-<hr>
-
-<h3>Ejercicio 1.3.3</h3>
-<p>Ús de callbacks en funcions asíncrones: Escriu una funció esperarISaludar que accepti dos paràmetres: un nom i una funció de callback. La funció ha d'esperar 2 segons i llavors invocar la funció de callback, passant el nom com a paràmetre.</p>
-<pre>
-const saludar = nombre => console.log('Hola ' + nombre)
-
-const esperarISaludar = (nombre, callback) => {
-    if (!nombre) return console.log('El nombre no puede estar vacío')
-    setTimeout(() => {
-       callback(nombre)
-    }, 2000);
-}
-
-</pre>
-<button onclick="esperarISaludar('Carlos', saludar)">esperarISaludar('Carlos', saludar)</button>
-<button onclick="esperarISaludar('', saludar)">esperarISaludar('', saludar)</button>
-<hr>
-
-<h3>Ejercicio 1.3.4</h3>
-<p>Callbacks amb arrays: Escriu una funció processarElements que accepti dos paràmetres: un array i una funció de callback. La funció processarElements ha d'invocar la funció de callback per cada element de l'array.</p>
-<pre>
-const processarElements = (array, callback) => {
-    if (!Array.isArray(array)) return console.log('El dato introducido debe ser un array');
-
-    for (let i = 0; i < array.length; i++) {
-        const element = array[i];
-        console.log(callback(element))
+<div class="ejercicio">
+    <h3>Ejercicio 1.2.1</h3>
+    <p>Operador ternari bàsic: Escriu una funció potConduir que accepti l'edat com a paràmetre i utilitzi l'operador ternari per determinar si l'usuari pot conduir. Si l'edat és 18 o més, ha de retornar 'Pots conduir'. Si no, ha de retornar 'No pots conduir'.</p>
+    <pre>
+    const potConduir = edad => {
+        if (isNaN(edad) || edad < 0) return errNum;
+        return edad >= 18 ? 'Pots conduir' : 'No pots conduir';
     }
-}
 
-</pre>
-<button onclick="processarElements([10, 2, 20], potConduir)">processarElements([10, 2, 20], potConduir)</button>
-<button onclick="processarElements(['diez', 2, 20], potConduir)">processarElements(['diez', 2, 20], potConduir)</button>
-<button onclick="processarElements(24, potConduir)">processarElements(24, potConduir)</button>
-<hr>
+    </pre>
+    <button onclick="showResult(potConduir(21))">potConduir(21)</button>
+    <button onclick="showResult(potConduir(13))">potConduir(13)</button>
+    <button onclick="showResult(potConduir('doce'))">potConduir('doce')</button>
+    <button onclick="showResult(potConduir(-2))">potConduir(-2)</button>
+</div>
 
-<h3>Ejercicio 1.3.5</h3>
-<p>Escriu una funció processarCadena que accepti dos paràmetres: una cadena de caràcters i una funció de callback. La funció processarCadena ha de convertir la cadena a majúscules i llavors invocar la funció de callback amb la cadena transformada.</p>
-<pre>
-const processarCadena = (cadena,callback) => {
-    if (!cadena) return console.log('La cadena no puede estar vacía')
-    callback(cadena.toUpperCase())
-}
-
-</pre>
-<button onclick="processarCadena('fdhio dsadc', saludar)">processarCadena('fdhio dsadc', saludar)</button>
-<button onclick="processarCadena('', saludar)">processarCadena('', saludar)</button>
-<hr>
-
-<h3>Ejercicio 1.4.1</h3>
-<p>Operador Spread en Arrays: Crea dues arrays, array1 i array2. Utilitza l'operador spread per a crear una tercera array que contingui tots els elements de array1 i array2.</p>
-<pre>
-let array1 = [1, 2, 3, 4, 5]
-let array2 = [6, 7, 8, 9, 10]
-
-let array3 = [...array1, ...array2]
-
-</pre>
-<button onclick="console.log(array3)">console.log(array3)</button>
-<hr>
-<h3>Ejercicio 1.4.2</h3>
-<p>Operador Rest en Funcions: Crea una funció 'suma' que utilitzi l'operador rest per a acceptar un nombre indeterminat d'arguments i retornar la seva suma.</p>
-<pre>
-const suma = (...arg) => {
-    let error = 0;
-    arg.forEach(value => {
-        if (isNaN(value)) error = 1;
-    })
-    if (error == 1) return errNum
-    return arg.reduce((total, numero) => total + numero, 0)
-}
-
-</pre>
-<button onclick="console.log(suma(1, 2, 3))">suma(1, 2, 3)</button>
-<button onclick="console.log(suma(1, 'dos', 3))">suma(1, 'dos', 3)</button>
-<hr>
-
-<h3>Ejercicio 1.4.3</h3>
-<p>Copiant objectes amb Spread: Crea un objecte 'objecte1'. Després crea un segon objecte, 'objecte2', que sigui una còpia de 'objecte1' utilitzant l'operador spread. Canvia una propietat de 'objecte2' i comprova que 'objecte1' no ha canviat.</p>
-<pre>
-let objeto1 = {nombre: 'Carlos', edad: 43}
-let objeto2 = {...objeto1}
-
-objeto2.edad = 44
-
-</pre>
-<button onclick="console.log(objeto1, objeto2)">console.log(objeto1, objeto2)</button>
-<hr>
-<h3>Ejercicio 1.4.4</h3>
-<p>Rest en Destructuring: Crea una array amb diversos elements. Utilitza destructuring i l'operador rest per a assignar els primers dos elements a variables, i després assignar la resta dels elements a una tercera variable.</p>
-<pre>
-let array = [1, 2, 3, 4, 5]
-let [a, b, ...resto] = array
-
-</pre>
-<button onclick="console.log(a, b, resto)">console.log(a, b, resto)</button>
-<hr>
-
-<h3>Ejercicio 1.4.5</h3>
-<p>Spread en Funcions: Crea una funció que accepti tres arguments. Després, crea una array amb tres elements i crida la funció utilitzant l'operador spread amb aquesta array.</p>
-<pre>
-const tresElementos = (a, b, c) => console.log(a, b, c)
-
-let arrayTres = [1, 2, 3]
-
-</pre>
-<button onclick="tresElementos(...arrayTres)">tresElementos(...arrayTres)</button>
-<hr>
-<h3>Ejercicio 1.4.6</h3>
-<p>Fusionant Objectes amb Spread: Crea dos objectes amb propietats diferents. Utilitza l'operador spread per a fusionar aquests dos objectes en un de nou.</p>
-<pre>
-let objetoUsuario1 = {nombre: 'Carlos', edad: 43}
-let objetoUsuario2 = {ciudad: 'Barcelona'}
-let ObjetoUsuario = {...objetoUsuario1, ...objetoUsuario2}
-
-</pre>
-<button onclick="console.log(ObjetoUsuario)">console.log(ObjetoUsuario)</button>
-<hr>
-
-<h3>Ejercicio 1.5.1</h3>
-<p>Map: Teniu un array de números [1, 2, 3, 4]. Crea una nova array que contingui el quadrat de cada número.</p>
-<pre>
-let arrayNum = [1, 2, 3, 4];
-const cuadrados = array => {
-    if (!isArryNum(array)) return errArrNum
-    return array.map(value => value * value);
-}
-
-</pre>
-<button onclick="console.log(cuadrados(arrayNum))">cuadrados(arrayNum)</button>
-<hr>
-
-<h3>Ejercicio 1.5.2</h3>
-<p>Filter: Teniu una array de números [1, 2, 3, 4]. Crea una nova array que només contingui els números parells.</p>
-<pre>
-const pares = array => {
-    if (!isArryNum(array)) return errArrNum
-    return array.filter(value => value % 2 == 0)
-}
-
-
-</pre>
-<button onclick="console.log(pares(arrayNum))">console.log(pares(arrayNum))</button>
-<hr>
-
-<h3>Ejercicio 1.5.3</h3>
-<p>Find: Teniu una array de números [1, 10 , 8, 11]. Utilitza la funció find per a trobar el primer número que és major a 10.</p>
-<pre>
-let arrayNum2 = [1, 10 , 8, 11]
-const mayorDiez = array => {
-    if (!isArryNum(array)) return errArrNum
-    return array.find(value => value > 10);
-}
-
-</pre>
-<button onclick="console.log(mayorDiez(arrayNum2))">mayorDiez(arrayNum2)</button>
-<hr>
-
-<h3>Ejercicio 1.5.4</h3>
-<p>Reduce: Teniu una array de números [13, 7, 8, 21]. Fes servir la funció reduce per a calcular la suma total dels números.</p>
-<pre>
-let arrayNum3 = [13, 7, 8, 21]
-const sumarArray = array => {
-    if (!isArryNum(array)) return errArrNum
-    return array.reduce((total, value) => total + value, 0);
-}
-
-</pre>
-<button onclick="console.log(sumarArray(arrayNum3))">sumarArray(arrayNum3)</button>
-<hr>
-
-<h3>Ejercicio 1.5.5</h3>
-<p>Donat un array "[ 1, 3, 7, 10 ,15, 17, 11, 5, 8, 12, 9 ]", crea una funció en una sola línia que faci el següent:
-    <br> - Filtra els nombres majors o iguals a 10.
-    <br> - Multiplica cada nombre filtrat per 2.
-    <br> - Calcula la suma dels nombres filtrats i multiplicats per 2.
-    <br> - La funció ha de retornar el resultat de la suma.
-</p>
-<pre> 
-let arrayNum4 = [ 1, 3, 7, 10 ,15, 17, 11, 5, 8, 12, 9 ]
-const transformarArray = array => {
-    if (!isArryNum(array)) return errArrNum
-    return array.filter(value => value >= 10).map(value => value * 2).reduce((total, value) => total + value, 0)
-}
-
-</pre>
-<button onclick="console.log(transformarArray(arrayNum4))">transformarArray(arrayNum4)</button>
-<hr>
-
-<h3>Ejercicio 1.5.6</h3>
-<p>Every / Some: Usa every i some per a determinar si tots o alguns dels elements de l'array [11, 12, 13, 14] són majors que 10, respectivament</p>
-<pre>
-let arrayNum5 = [11, 12, 13, 14]
-const every = array => {
-    if (!isArryNum(array)) return errArrNum
-    return array.every(element => element > 10);
-}
-const some = array => {
-    if (!isArryNum(array)) return errArrNum
-    return array.some(element => element > 10)
-}
-
-</pre>
-<button onclick="console.log(every(arrayNum5))">every(arrayNum5)</button>
-<button onclick="console.log(some(arrayNum5))">some(arrayNum5)</button>
-<hr>
-
-<h3>Ejercicio 1.6.1</h3>
-<p>forEach: Teniu una array de noms. Utilitza forEach per a imprimir cada nom a la consola: let noms = ['Anna', 'Bernat', 'Clara'];</p>
-<pre>
-let noms = ['Anna', 'Bernat', 'Clara']
-const printNoms = noms => noms.forEach(nom => console.log(nom))
-
-</pre>
-<button onclick="printNoms(noms)">printNoms(noms)</button>
-<hr>
-<h3>Ejercicio 1.6.2</h3>
-<p>for-of: Teniu una array de noms. Utilitza un bucle for-of per a imprimir cada nom a la consola: let noms = ['Anna', 'Bernat', 'Clara'];</p>
-<pre>
-const printNomForOf = () => {
-    for (const nom of noms) {
-        console.log(nom)
+<div class="ejercicio">
+    <h3>Ejercicio 1.2.2</h3>
+    <p>Ús amb operadors de comparació: Escriu una expressió que utilitzi l'operador ternari per determinar quin dels dos nombres donats (num1 i num2) és més gran. Si num1 és més gran, retorna 'num1 és més gran'. Si no, retorna 'num2 és més gran'.</p>
+    <pre>
+    const mesGran = (num1, num2) => {
+        if (isNaN(num1) || isNaN(num2)) return errNum;
+        return num1 > num2 ? `${num1} es más grande` : num1 == num2 ? `Los números son iguales` : `${num2} es más grande`;
     }
-}
 
-</pre>
-<button onclick="printNomForOf(noms)">printNomForOf(noms)</button>
-<hr>
+    </pre>
+    <button onclick="showResult(mesGran(8, 76))">mesGran(8, 76)</button>
+    <button onclick="showResult(mesGran(8, 8))">mesGran(8, 8)</button>
+    <button onclick="showResult(mesGran(2, -3))">mesGran(2, -3)</button>
+    <button onclick="showResult(mesGran('w', 3))">mesGran('w', 3)</button>
+</div>
 
-<h3>Ejercicio 1.6.3</h3>
-<p>filter: Teniu una array de números. Utilitza filter per a crear una nova array que només contingui els números parells. let numeros = [1, 2, 3, 4, 5, 6];</p>
-<pre>
-let numeros = [1, 2, 3, 4, 5, 6]
-const numerosPares = array => {
-    if (!isArryNum(array)) return errArrNum
-    return array.filter(e => e % 2 == 0)
-}
-
-</pre>
-<button onclick="console.log(numerosPares(numeros))">numerosPares(numeros)</button>
-<hr>
-<h3>Ejercicio 1.6.4</h3>
-<p>for-in: Teniu un objecte amb parells clau-valor: let obj = { nom: Ona, edat: 25, ciutat: 'Barcelona' }; Utilitza un bucle for-in per a imprimir a la consola cada clau i el seu valor corresponent.</p>
-<pre>
-let obj = { nom: 'Ona', edat: 25, ciutat: 'Barcelona' }
-
-const printKeyValue = obj => {
-    for (const key in obj) {
-        console.log(key, obj[key])
+<div class="ejercicio">
+    <h3>Ejercicio 1.2.3</h3>
+    <p>Ús enllaçat d'operadors ternaris: Escriu una expressió que utilitzi enllaços d'operadors ternaris per determinar si un número és positiu, negatiu o zero. Operador ternari amb funcions: Crea una funció trobarMaxim que accepti tres paràmetres (a, b, c) i utilitzi l'operador ternari per determinar el valor màxim.</p>
+    <pre>
+    const trobarMaxim = (a, b, c) => {
+        if (isNaN(a) || isNaN(b) || isNaN(c)) return errNum;
+        return a > b ? a > c ? a : c : b > c ? b : c
     }
-}
 
-</pre>
-<button onclick="printKeyValue(obj)">printKeyValue(obj)</button>
-<hr>
-<h3>Ejercicio 1.6.5</h3>
-<p>for-of amb break: Teniu una array de números. Utilitza un bucle for-of per a imprimir a la consola els números fins a trobar el número 5, llavors atura el bucle: let numeros = [1, 2, 3, 4, 5, 6];</p>
-<pre>
-const printHastaCinco = array => {
-    if (!isArryNum(array)) return console.log(errArrNum);
-    
-    for (const element of numeros) {
-        console.log(element)
-        if (element == 5) break
+    </pre>
+    <button onclick="showResult(trobarMaxim(1, 2, 3))">trobarMaxim(1, 2, 3)</button>
+    <button onclick="showResult(trobarMaxim(5, 2, 8))">trobarMaxim(5, 2, 8)</button>
+    <button onclick="showResult(trobarMaxim(1, -4, 2))">trobarMaxim(1, -4, 2)</button>
+    <button onclick="showResult(trobarMaxim('dos', 2, 3))">trobarMaxim('dos', 2, 3)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.2.4</h3>
+    <p>Operador ternari dins un bucle: Escriu una funció parOImpar que accepti un array de números i utilitzi un bucle per a recórrer l'array. Dins del bucle, utilitza l'operador ternari per a determinar si cada número és parell o imparell.</p>
+    <pre>
+    const parOImpar = arrNum => {
+
+        if (!isArryNum(arrNum)) return errArrNum
+
+        let arrayResult = [];
+
+        for (let i = 0; i < arrNum.length; i++) {
+            const element = arrNum[i];
+            let resultado = element % 2 == 0 ? element + ' -> Par' : element + ' -> Impar'
+            arrayResult.push(resultado)
+        }
+
+        return arrayResult;
     }
-}
 
-</pre>
-<button onclick="printHastaCinco(numeros)">printHastaCinco(numeros)</button>
+    </pre>
+    <button onclick="showResult(parOImpar([1, 2, 3, 4, -6, 0, 33]))">parOImpar([1, 2, 3, 4, -6, 0, 33])</button>
+    <button onclick="showResult(parOImpar(23))">parOImpar(23)</button>
+    <button onclick="showResult(parOImpar([1, 'dos', 3, 4, -6, 0, 33]))">parOImpar([1, 'dos', 3, 4, -6, 0, 33])</button>
+</div>
 
-<hr>
-<h3>Ejercicio 1.6.6</h3>
-<p>for-of amb index: Utilitza un bucle for-of per a imprimir a la consola cada element de l'array i la seva posició (index): let noms = ['Anna', 'Bernat', 'Clara']</p>
-<pre>
-const printValueIndex = array => {
-    if (!Array.isArray(array)) return console.log('El dato introducido debe ser un array');
-    for (let [index, element] of array.entries()) {
-        console.log(index, element)
+<div class="ejercicio">
+    <h3>Ejercicio 1.3.1</h3>
+    <p>Callback bàsic: Escriu una funció anomenada processar que accepti dos paràmetres: un nombre i una funció de callback. La funció processar ha d'invocar la funció de callback, passant el nombre com a paràmetre.</p>
+    <pre>
+    const processar = (num, callback) => callback(num);
+
+    </pre>
+    <button onclick="showResult(processar(3, potConduir))">processar(3, potConduir)</button>
+    <button onclick="showResult(processar(21, potConduir))">processar(21, potConduir)</button>
+    <button onclick="showResult(processar('treinta', potConduir))">processar('treinta', potConduir)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.3.2</h3>
+    <p>Callbacks amb operacions matemàtiques: Escriu una funció calculadora que accepti tres paràmetres: dos nombres i una funció de callback. La funció calculadora ha d'invocar la funció de callback amb els dos nombres com a paràmetres. Després, crida calculadora amb una funció que faci la suma dels dos nombres.</p>
+    <pre>
+    const calculadora = (num1, num2, callback) => {
+        if (isNaN(num1) || isNaN(num2)) return errNum;
+        return callback(num1, num2)
     }
-}
 
-</pre>
-<button onclick="printValueIndex(noms)">printValueIndex(noms)</button>
-<button onclick="printValueIndex('Ana')">printValueIndex('Ana')</button>
+    </pre>
+    <button onclick="showResult(calculadora(2, 3, add))">calculadora(2, 3, add)</button>
+    <button onclick="showResult(calculadora('dos', 3, add))">calculadora('dos', 3, add)</button>
+</div>
 
-<hr>
-<h3>Ejercicio 1.7.1</h3>
-<p>Creació d'una Promesa: Crea una promesa que es resolgui després de 2 segons i que retorni la cadena de text 'Hola, món'.</p>
-<pre>
-let promise = new Promise(resolve => {
-    setTimeout(() => resolve('Hola mundo'), 2000)
-})
+<div class="ejercicio">
+    <h3>Ejercicio 1.3.3</h3>
+    <p>Ús de callbacks en funcions asíncrones: Escriu una funció esperarISaludar que accepti dos paràmetres: un nom i una funció de callback. La funció ha d'esperar 2 segons i llavors invocar la funció de callback, passant el nom com a paràmetre.</p>
+    <pre>
+    const saludar = nombre => console.log('Hola ' + nombre)
 
-</pre>
-<hr>
-<h3>Ejercicio 1.7.2</h3>
-<p>Utilització d'una Promesa: Utilitza la promesa creada en l'exercici anterior. Crea un .then que imprimeixi el resultat a la consola.</p>
-<pre>
-const printPromise = () => {
-    let promise = new Promise(resolve => { setTimeout(() => resolve('Hola mundo'), 2000)});
-    promise.then(console.log)
-}
-
-</pre>
-<button onclick="printPromise()">printPromise()</button>
-<hr>
-
-<h3>Ejercicio 1.7.3</h3>
-<p>Promesa amb reject: Crea una promesa que es resolgui després de 2 segons si l'input és igual a 'Hola', i que la rebutgi si l'input és qualsevol altra cosa.</p>
-<pre>
-const crearPromesa2 = () => {
-    let promise2 = new Promise((resolve, reject) => {
+    const esperarISaludar = (nombre, callback) => {
+        if (!nombre) return console.log('El nombre no puede estar vacío')
         setTimeout(() => {
-            let input = prompt('Escribe algo');
-            input == 'Hola' ? resolve('resolve') : reject('reject');
+        callback(nombre)
         }, 2000);
+    }
+
+    </pre>
+    <button onclick="esperarISaludar('Carlos', saludar)">esperarISaludar('Carlos', saludar)</button>
+    <button onclick="esperarISaludar('', saludar)">esperarISaludar('', saludar)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.3.4</h3>
+    <p>Callbacks amb arrays: Escriu una funció processarElements que accepti dos paràmetres: un array i una funció de callback. La funció processarElements ha d'invocar la funció de callback per cada element de l'array.</p>
+    <pre>
+    const processarElements = (array, callback) => {
+        if (!Array.isArray(array)) return console.log('El dato introducido debe ser un array');
+
+        for (let i = 0; i < array.length; i++) {
+            const element = array[i];
+            console.log(callback(element))
+        }
+    }
+
+    </pre>
+    <button onclick="processarElements([10, 2, 20], potConduir)">processarElements([10, 2, 20], potConduir)</button>
+    <button onclick="processarElements(['diez', 2, 20], potConduir)">processarElements(['diez', 2, 20], potConduir)</button>
+    <button onclick="processarElements(24, potConduir)">processarElements(24, potConduir)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.3.5</h3>
+    <p>Escriu una funció processarCadena que accepti dos paràmetres: una cadena de caràcters i una funció de callback. La funció processarCadena ha de convertir la cadena a majúscules i llavors invocar la funció de callback amb la cadena transformada.</p>
+    <pre>
+    const processarCadena = (cadena,callback) => {
+        if (!cadena) return console.log('La cadena no puede estar vacía')
+        callback(cadena.toUpperCase())
+    }
+
+    </pre>
+    <button onclick="processarCadena('fdhio dsadc', saludar)">processarCadena('fdhio dsadc', saludar)</button>
+    <button onclick="processarCadena('', saludar)">processarCadena('', saludar)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.4.1</h3>
+    <p>Operador Spread en Arrays: Crea dues arrays, array1 i array2. Utilitza l'operador spread per a crear una tercera array que contingui tots els elements de array1 i array2.</p>
+    <pre>
+    let array1 = [1, 2, 3, 4, 5]
+    let array2 = [6, 7, 8, 9, 10]
+    let array3 = [...array1, ...array2]
+
+    </pre>
+    <button onclick="showResult(array3)">console.log(array3)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.4.2</h3>
+    <p>Operador Rest en Funcions: Crea una funció 'suma' que utilitzi l'operador rest per a acceptar un nombre indeterminat d'arguments i retornar la seva suma.</p>
+    <pre>
+    const suma = (...arg) => {
+        let error = 0;
+        arg.forEach(value => {
+            if (isNaN(value)) error = 1;
+        })
+        if (error == 1) return errNum
+        return arg.reduce((total, numero) => total + numero, 0)
+    }
+
+    </pre>
+    <button onclick="showResult(suma(1, 2, 3))">suma(1, 2, 3)</button>
+    <button onclick="showResult(suma(1, 'dos', 3))">suma(1, 'dos', 3)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.4.3</h3>
+    <p>Copiant objectes amb Spread: Crea un objecte 'objecte1'. Després crea un segon objecte, 'objecte2', que sigui una còpia de 'objecte1' utilitzant l'operador spread. Canvia una propietat de 'objecte2' i comprova que 'objecte1' no ha canviat.</p>
+    <pre>
+    let objeto1 = {nombre: 'Carlos', edad: 43}
+    let objeto2 = {...objeto1}
+
+    objeto2.edad = 44
+
+    </pre>
+    <button onclick="showResult(objeto1, objeto2)">console.log(objeto1, objeto2)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.4.4</h3>
+    <p>Rest en Destructuring: Crea una array amb diversos elements. Utilitza destructuring i l'operador rest per a assignar els primers dos elements a variables, i després assignar la resta dels elements a una tercera variable.</p>
+    <pre>
+    let array = [1, 2, 3, 4, 5]
+    let [a, b, ...resto] = array
+
+    </pre>
+    <button onclick="showResult(a, b, resto)">console.log(a, b, resto)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.4.5</h3>
+    <p>Spread en Funcions: Crea una funció que accepti tres arguments. Després, crea una array amb tres elements i crida la funció utilitzant l'operador spread amb aquesta array.</p>
+    <pre>
+    const tresElementos = (a, b, c) => console.log(a, b, c)
+
+    let arrayTres = [1, 2, 3]
+
+    </pre>
+    <button onclick="tresElementos(...arrayTres)">tresElementos(...arrayTres)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.4.6</h3>
+    <p>Fusionant Objectes amb Spread: Crea dos objectes amb propietats diferents. Utilitza l'operador spread per a fusionar aquests dos objectes en un de nou.</p>
+    <pre>
+    let objetoUsuario1 = {nombre: 'Carlos', edad: 43}
+    let objetoUsuario2 = {ciudad: 'Barcelona'}
+    let ObjetoUsuario = {...objetoUsuario1, ...objetoUsuario2}
+
+    </pre>
+    <button onclick="showResult(ObjetoUsuario)">console.log(ObjetoUsuario)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.5.1</h3>
+    <p>Map: Teniu un array de números [1, 2, 3, 4]. Crea una nova array que contingui el quadrat de cada número.</p>
+    <pre>
+    let arrayNum = [1, 2, 3, 4];
+    const cuadrados = array => {
+        if (!isArryNum(array)) return errArrNum
+        return array.map(value => value * value);
+    }
+
+    </pre>
+    <button onclick="showResult(cuadrados(arrayNum))">cuadrados(arrayNum)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.5.2</h3>
+    <p>Filter: Teniu una array de números [1, 2, 3, 4]. Crea una nova array que només contingui els números parells.</p>
+    <pre>
+    const pares = array => {
+        if (!isArryNum(array)) return errArrNum
+        return array.filter(value => value % 2 == 0)
+    }
+
+
+    </pre>
+    <button onclick="showResult(pares(arrayNum))">console.log(pares(arrayNum))</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.5.3</h3>
+    <p>Find: Teniu una array de números [1, 10 , 8, 11]. Utilitza la funció find per a trobar el primer número que és major a 10.</p>
+    <pre>
+    let arrayNum2 = [1, 10 , 8, 11]
+    const mayorDiez = array => {
+        if (!isArryNum(array)) return errArrNum
+        return array.find(value => value > 10);
+    }
+
+    </pre>
+    <button onclick="showResult(mayorDiez(arrayNum2))">mayorDiez(arrayNum2)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.5.4</h3>
+    <p>Reduce: Teniu una array de números [13, 7, 8, 21]. Fes servir la funció reduce per a calcular la suma total dels números.</p>
+    <pre>
+    let arrayNum3 = [13, 7, 8, 21]
+    const sumarArray = array => {
+        if (!isArryNum(array)) return errArrNum
+        return array.reduce((total, value) => total + value, 0);
+    }
+
+    </pre>
+    <button onclick="showResult(sumarArray(arrayNum3))">sumarArray(arrayNum3)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.5.5</h3>
+    <p>Donat un array "[ 1, 3, 7, 10 ,15, 17, 11, 5, 8, 12, 9 ]", crea una funció en una sola línia que faci el següent:
+        <br> - Filtra els nombres majors o iguals a 10.
+        <br> - Multiplica cada nombre filtrat per 2.
+        <br> - Calcula la suma dels nombres filtrats i multiplicats per 2.
+        <br> - La funció ha de retornar el resultat de la suma.
+    </p>
+    <pre> 
+    let arrayNum4 = [ 1, 3, 7, 10 ,15, 17, 11, 5, 8, 12, 9 ]
+    const transformarArray = array => {
+        if (!isArryNum(array)) return errArrNum
+        return array.filter(value => value >= 10).map(value => value * 2).reduce((total, value) => total + value, 0)
+    }
+
+    </pre>
+    <button onclick="showResult(transformarArray(arrayNum4))">transformarArray(arrayNum4)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.5.6</h3>
+    <p>Every / Some: Usa every i some per a determinar si tots o alguns dels elements de l'array [11, 12, 13, 14] són majors que 10, respectivament</p>
+    <pre>
+    let arrayNum5 = [11, 12, 13, 14]
+    const every = array => {
+        if (!isArryNum(array)) return errArrNum
+        return array.every(element => element > 10);
+    }
+    const some = array => {
+        if (!isArryNum(array)) return errArrNum
+        return array.some(element => element > 10)
+    }
+
+    </pre>
+    <button onclick="showResult(every(arrayNum5))">every(arrayNum5)</button>
+    <button onclick="showResult(some(arrayNum5))">some(arrayNum5)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.6.1</h3>
+    <p>forEach: Teniu una array de noms. Utilitza forEach per a imprimir cada nom a la consola: let noms = ['Anna', 'Bernat', 'Clara'];</p>
+    <pre>
+    let noms = ['Anna', 'Bernat', 'Clara']
+    const printNoms = noms => noms.forEach(nom => console.log(nom))
+
+    </pre>
+    <button onclick="printNoms(noms)">printNoms(noms)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.6.2</h3>
+    <p>for-of: Teniu una array de noms. Utilitza un bucle for-of per a imprimir cada nom a la consola: let noms = ['Anna', 'Bernat', 'Clara'];</p>
+    <pre>
+    const printNomForOf = () => {
+        for (const nom of noms) {
+            console.log(nom)
+        }
+    }
+
+    </pre>
+    <button onclick="printNomForOf(noms)">printNomForOf(noms)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.6.3</h3>
+    <p>filter: Teniu una array de números. Utilitza filter per a crear una nova array que només contingui els números parells. let numeros = [1, 2, 3, 4, 5, 6];</p>
+    <pre>
+    let numeros = [1, 2, 3, 4, 5, 6]
+    const numerosPares = array => {
+        if (!isArryNum(array)) return errArrNum
+        return array.filter(e => e % 2 == 0)
+    }
+
+    </pre>
+    <button onclick="showResult(numerosPares(numeros))">numerosPares(numeros)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.6.4</h3>
+    <p>for-in: Teniu un objecte amb parells clau-valor: let obj = { nom: Ona, edat: 25, ciutat: 'Barcelona' }; Utilitza un bucle for-in per a imprimir a la consola cada clau i el seu valor corresponent.</p>
+    <pre>
+    let obj = { nom: 'Ona', edat: 25, ciutat: 'Barcelona' }
+
+    const printKeyValue = obj => {
+        for (const key in obj) {
+            console.log(key, obj[key])
+        }
+    }
+
+    </pre>
+    <button onclick="printKeyValue(obj)">printKeyValue(obj)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.6.5</h3>
+    <p>for-of amb break: Teniu una array de números. Utilitza un bucle for-of per a imprimir a la consola els números fins a trobar el número 5, llavors atura el bucle: let numeros = [1, 2, 3, 4, 5, 6];</p>
+    <pre>
+    const printHastaCinco = array => {
+        if (!isArryNum(array)) return console.log(errArrNum);
+        
+        for (const element of numeros) {
+            console.log(element)
+            if (element == 5) break
+        }
+    }
+
+    </pre>
+    <button onclick="printHastaCinco(numeros)">printHastaCinco(numeros)</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.6.6</h3>
+    <p>for-of amb index: Utilitza un bucle for-of per a imprimir a la consola cada element de l'array i la seva posició (index): let noms = ['Anna', 'Bernat', 'Clara']</p>
+    <pre>
+    const printValueIndex = array => {
+        if (!Array.isArray(array)) return console.log('El dato introducido debe ser un array');
+        for (let [index, element] of array.entries()) {
+            console.log(index, element)
+        }
+    }
+
+    </pre>
+    <button onclick="printValueIndex(noms)">printValueIndex(noms)</button>
+    <button onclick="printValueIndex('Ana')">printValueIndex('Ana')</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.7.1</h3>
+    <p>Creació d'una Promesa: Crea una promesa que es resolgui després de 2 segons i que retorni la cadena de text 'Hola, món'.</p>
+    <pre>
+    let promise = new Promise(resolve => {
+        setTimeout(() => resolve('Hola mundo'), 2000)
     })
-    promise2.then(console.log, alert)
-}
 
-</pre>
-<button onclick="crearPromesa2()">crearPromesa2()</button>
+    </pre>
+</div>
 
-<hr>
-<h3>Ejercicio 1.7.4</h3>
-<p>Ús de async/await: Escriu una funció asíncrona que utilitzi la funció await per a esperar el resultat de la promesa creada a l'exercici 1, i que després imprimeixi aquest resultat a la consola.</p>
-<pre>
-async function f() {
-    let promise = new Promise(resolve => { setTimeout(() => resolve('Hola mundo'), 2000)});
-    let respuesta = await promise;
-    console.log(respuesta)
-}
+<div class="ejercicio">
+    <h3>Ejercicio 1.7.2</h3>
+    <p>Utilització d'una Promesa: Utilitza la promesa creada en l'exercici anterior. Crea un .then que imprimeixi el resultat a la consola.</p>
+    <pre>
+    const printPromise = () => {
+        let promise = new Promise(resolve => { setTimeout(() => resolve('Hola mundo'), 2000)});
+        promise.then(console.log)
+    }
 
-</pre>
-<button onclick="f()">f()</button>
-<hr>
+    </pre>
+    <button onclick="printPromise()">printPromise()</button>
+</div>
 
-<h3>Ejercicio 1.7.5</h3>
-<p>Gestió d'errors amb async/await: Modifica la funció de l'exercici 4 per a que capturi qualsevol possible error utilitzant un bloc try/catch.</p>
-<pre>
-async function f2() {
-    let promise = new Promise(resolve => { setTimeout(() => resolve('Hola mundo'), 2000)});
-    try {
+<div class="ejercicio">
+    <h3>Ejercicio 1.7.3</h3>
+    <p>Promesa amb reject: Crea una promesa que es resolgui després de 2 segons si l'input és igual a 'Hola', i que la rebutgi si l'input és qualsevol altra cosa.</p>
+    <pre>
+    const crearPromesa2 = () => {
+        let promise2 = new Promise((resolve, reject) => {
+            setTimeout(() => {
+                let input = prompt('Escribe algo');
+                input == 'Hola' ? resolve('resolve') : reject('reject');
+            }, 2000);
+        })
+        promise2.then(console.log, alert)
+    }
+
+    </pre>
+    <button onclick="crearPromesa2()">crearPromesa2()</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.7.4</h3>
+    <p>Ús de async/await: Escriu una funció asíncrona que utilitzi la funció await per a esperar el resultat de la promesa creada a l'exercici 1, i que després imprimeixi aquest resultat a la consola.</p>
+    <pre>
+    async function f() {
+        let promise = new Promise(resolve => { setTimeout(() => resolve('Hola mundo'), 2000)});
         let respuesta = await promise;
         console.log(respuesta)
-    } catch (error) {
-       alert(error) 
     }
-}
 
-async function f2err() {
-    let promise = new Promise((resolve, reject) => { setTimeout(() => reject('Ha habido un error'), 2000)});
-    try {
-        let respuesta = await promise;
-        console.log(respuesta)
-    } catch (error) {
-       alert(error) 
+    </pre>
+    <button onclick="f()">f()</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.7.5</h3>
+    <p>Gestió d'errors amb async/await: Modifica la funció de l'exercici 4 per a que capturi qualsevol possible error utilitzant un bloc try/catch.</p>
+    <pre>
+    async function f2() {
+        let promise = new Promise(resolve => { setTimeout(() => resolve('Hola mundo'), 2000)});
+        try {
+            let respuesta = await promise;
+            console.log(respuesta)
+        } catch (error) {
+        alert(error) 
+        }
     }
-}
 
-</pre>
-<button onclick="f2()">f2()</button>
-<button onclick="f2err()">f2err()</button>
+    async function f2err() {
+        let promise = new Promise((resolve, reject) => { setTimeout(() => reject('Ha habido un error'), 2000)});
+        try {
+            let respuesta = await promise;
+            console.log(respuesta)
+        } catch (error) {
+        alert(error) 
+        }
+    }
+
+    </pre>
+    <button onclick="f2()">f2()</button>
+    <button onclick="f2err()">f2err()</button>
+</div>
+
+<div class="ejercicio">
+    <h3>Ejercicio 1.7.6</h3>
+    <p>Promise.all: Crea dues promeses que es resolguin després de 2 i 3 segons, respectivament. Utilitza Promise.all per a esperar que ambdues promeses es resolguin, i imprimeix els resultats a la consola.</p>
+    <pre>
+    const printPromises = () => {
+        let promiseA = new Promise(resolve => setTimeout(() => resolve('Promise A'), 2000));
+        let promiseB = new Promise(resolve => setTimeout(() => resolve('Promise B'), 3000));
+
+        Promise.all([promiseA, promiseB]).then(responses => responses.forEach(
+            response => console.log(response)
+        ))
+    }
+        
+    </pre>
+    <button onclick="printPromises()">printPromises()</button>
+</div>
 <hr>
-<h3>Ejercicio 1.7.6</h3>
-<p>Promise.all: Crea dues promeses que es resolguin després de 2 i 3 segons, respectivament. Utilitza Promise.all per a esperar que ambdues promeses es resolguin, i imprimeix els resultats a la consola.</p>
-<pre>
-const printPromises = () => {
-    let promiseA = new Promise(resolve => setTimeout(() => resolve('Promise A'), 2000));
-    let promiseB = new Promise(resolve => setTimeout(() => resolve('Promise B'), 3000));
+Resultado:
+<div id="resultDiv">
+</div>
+<hr>
+<div class="navigation">
+    <button onclick="previousExercise()" id="btn_anterior">Anterior</button>
+    <button onclick="nextExercise()" id="btn_siguiente">Siguiente</button>
+</div>
 
-    Promise.all([promiseA, promiseB]).then(responses => responses.forEach(
-        response => console.log(response)
-    ))
-}
-    
-</pre>
-<button onclick="printPromises()">printPromises()</button>
 
-    <script src="./main.js"></script>
+<script src="./main.js"></script>
+<script src="./helpers.js"></script>
     
 </body>
 </html>

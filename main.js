@@ -1,23 +1,5 @@
 "use strict"
 
-// Errors
-const errNum = 'Alguno de los valores introducidos no es un número válido';
-const errArrNum = 'No ha introducido un array de números válido';
-
-// Validate number arrays
-const isArryNum = array => {
-    if (!Array.isArray(array)) return false;
-    
-    let error = 0;
-    array.forEach(value => {
-        if (isNaN(value)) error = 1;
-    })
-
-    if (error == 1) return false
-
-    return true
-}
-
 // Ejercicio 1.1.1
 // Conversió de funcions: Tens una funció add que accepta dos paràmetres i retorna la seva suma. Converteix-la en una funció de fletxa. Per exemple: function add(a, b) {return a + b;}.
 
@@ -52,10 +34,10 @@ let persona1 = new Person('Carlos');
 
 const printNumbers = array => {
     
-    if (!isArryNum(array)) return console.log(errArrNum)
+    if (!isArryNum(array)) return showResult(errArrNum)
 
     array.forEach(element => {
-        console.log(element)   
+        showResult(element)   
     });
 }
 
@@ -124,10 +106,10 @@ const calculadora = (num1, num2, callback) => {
 // Ejercicio 1.3.3
 // Ús de callbacks en funcions asíncrones: Escriu una funció esperarISaludar que accepti dos paràmetres: un nom i una funció de callback. La funció ha d'esperar 2 segons i llavors invocar la funció de callback, passant el nom com a paràmetre.
 
-const saludar = nombre => console.log('Hola ' + nombre)
+const saludar = nombre => showResult('Hola ' + nombre)
 
 const esperarISaludar = (nombre, callback) => {
-    if (!nombre) return console.log('El nombre no puede estar vacío')
+    if (!nombre) return showResult('El nombre no puede estar vacío')
     setTimeout(() => {
        callback(nombre)
     }, 2000);
@@ -137,11 +119,11 @@ const esperarISaludar = (nombre, callback) => {
 // Callbacks amb arrays: Escriu una funció processarElements que accepti dos paràmetres: un array i una funció de callback. La funció processarElements ha d'invocar la funció de callback per cada element de l'array.
 
 const processarElements = (array, callback) => {
-    if (!Array.isArray(array)) return console.log('El dato introducido debe ser un array');
+    if (!Array.isArray(array)) return showResult('El dato introducido debe ser un array');
 
     for (let i = 0; i < array.length; i++) {
         const element = array[i];
-        console.log(callback(element))
+        showResult(callback(element))
     }
 }
 
@@ -150,7 +132,7 @@ const processarElements = (array, callback) => {
 // Escriu una funció processarCadena que accepti dos paràmetres: una cadena de caràcters i una funció de callback. La funció processarCadena ha de convertir la cadena a majúscules i llavors invocar la funció de callback amb la cadena transformada.
 
 const processarCadena = (cadena,callback) => {
-    if (!cadena) return console.log('La cadena no puede estar vacía')
+    if (!cadena) return showResult('La cadena no puede estar vacía')
     callback(cadena.toUpperCase())
 }
 
@@ -194,7 +176,7 @@ let [a, b, ...resto] = array
 
 // Ejercicio 1.4.5
 // Spread en Funcions: Crea una funció que accepti tres arguments. Després, crea una array amb tres elements i crida la funció utilitzant l'operador spread amb aquesta array.
-const tresElementos = (a, b, c) => console.log(a, b, c)
+const tresElementos = (a, b, c) => showResult(a, b, c)
 
 let arrayTres = [1, 2, 3]
 
@@ -271,14 +253,14 @@ const some = array => {
 // forEach: Teniu una array de noms. Utilitza forEach per a imprimir cada nom a la consola: let noms = ['Anna', 'Bernat', 'Clara'];
 
 let noms = ['Anna', 'Bernat', 'Clara']
-const printNoms = noms => noms.forEach(nom => console.log(nom))
+const printNoms = noms => noms.forEach(nom => showResult(nom))
 
 // Ejercicio 1.6.2
 // for-of: Teniu una array de noms. Utilitza un bucle for-of per a imprimir cada nom a la consola: let noms = ['Anna', 'Bernat', 'Clara'];
 
 const printNomForOf = array => {
     for (const nom of array) {
-        console.log(nom)
+        showResult(nom)
     }
 }
 
@@ -299,7 +281,7 @@ let obj = { nom: 'Ona', edat: 25, ciutat: 'Barcelona' }
 
 const printKeyValue = obj => {
     for (const key in obj) {
-        console.log(`${key}: ${obj[key]}`)
+        showResult(`${key}: ${obj[key]}`)
     }
 }
 
@@ -307,10 +289,10 @@ const printKeyValue = obj => {
 // for-of amb break: Teniu una array de números. Utilitza un bucle for-of per a imprimir a la consola els números fins a trobar el número 5, llavors atura el bucle: let numeros = [1, 2, 3, 4, 5, 6];
 
 const printHastaCinco = array => {
-    if (!isArryNum(array)) return console.log(errArrNum);
+    if (!isArryNum(array)) return showResult(errArrNum);
     
     for (const element of array) {
-        console.log(element)
+        showResult(element)
         if (element == 5) break
     }
 }
@@ -320,9 +302,9 @@ const printHastaCinco = array => {
 // for-of amb index: Utilitza un bucle for-of per a imprimir a la consola cada element de l'array i la seva posició (index): let noms = ['Anna', 'Bernat', 'Clara']
 
 const printValueIndex = array => {
-    if (!Array.isArray(array)) return console.log('El dato introducido debe ser un array');
+    if (!Array.isArray(array)) return showResult('El dato introducido debe ser un array');
     for (let [index, element] of array.entries()) {
-        console.log(index, element)
+        showResult(index, element)
     }
 }
 
@@ -361,7 +343,7 @@ const crearPromesa2 = () => {
 async function f() {
     let promise = new Promise(resolve => { setTimeout(() => resolve('Hola mundo'), 2000)});
     let respuesta = await promise;
-    console.log(respuesta)
+    showResult(respuesta)
 }
 
 
@@ -372,7 +354,7 @@ async function f2() {
     let promise = new Promise(resolve => { setTimeout(() => resolve('Hola mundo'), 2000)});
     try {
         let respuesta = await promise;
-        console.log(respuesta)
+        showResult(respuesta)
     } catch (error) {
        alert(error) 
     }
@@ -382,7 +364,7 @@ async function f2err() {
     let promise = new Promise((resolve, reject) => { setTimeout(() => reject('Ha habido un error'), 2000)});
     try {
         let respuesta = await promise;
-        console.log(respuesta)
+        showResult(respuesta)
     } catch (error) {
        alert(error) 
     }
@@ -397,6 +379,6 @@ const printPromises = () => {
     let promiseB = new Promise(resolve => setTimeout(() => resolve('Promise B'), 3000));
 
     Promise.all([promiseA, promiseB]).then(responses => responses.forEach(
-        response => console.log(response)
+        response => showResult(response)
     ))
 }
