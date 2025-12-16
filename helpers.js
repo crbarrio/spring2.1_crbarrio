@@ -22,7 +22,19 @@ const isArryNum = array => {
 // Show Results
 let resultDiv = document.getElementById('resultDiv');
 const showResult = result => {
-    resultDiv.innerText = result;
+    let output = '';
+    if (Array.isArray(result)) {
+        for (let i = 0; i < result.length; i++) {
+            output += result[i] + '</br>';
+        }
+    } else if (result.constructor === Object) {
+        for (const key in result) {
+            output += `${key}: ${result[key]}` + '<br>';
+        }
+    } else {
+        output = result;
+    }
+    resultDiv.innerHTML = resultDiv.innerHTML + '<br>' + output;
 }
 
 

@@ -259,7 +259,8 @@
     objeto2.edad = 44
 
     </pre>
-    <button onclick="showResult(objeto1, objeto2)">console.log(objeto1, objeto2)</button>
+    <button onclick="showResult(objeto1)">console.log(objeto1)</button>
+    <button onclick="showResult(objeto2)">console.log(objeto2)</button>
 </div>
 
 <div class="ejercicio">
@@ -270,19 +271,21 @@
     let [a, b, ...resto] = array
 
     </pre>
-    <button onclick="showResult(a, b, resto)">console.log(a, b, resto)</button>
+    <button onclick="showResult(a)">console.log(a)</button>
+    <button onclick="showResult(b)">console.log(b)</button>
+    <button onclick="showResult(resto)">console.log(resto)</button>
 </div>
 
 <div class="ejercicio">
     <h3>Ejercicio 1.4.5</h3>
     <p>Spread en Funcions: Crea una funció que accepti tres arguments. Després, crea una array amb tres elements i crida la funció utilitzant l'operador spread amb aquesta array.</p>
     <pre>
-    const tresElementos = (a, b, c) => console.log(a, b, c)
+    const encadenarElementos = (a, b, c) => console.log(a, b, c)
 
-    let arrayTres = [1, 2, 3]
+    let arrayenTres = [1, 2, 3]
 
     </pre>
-    <button onclick="tresElementos(...arrayTres)">tresElementos(...arrayTres)</button>
+    <button onclick="encadenarElementos(...arrayTres)">console.log(encadenarElementos(...arrayTres))</button>
 </div>
 
 <div class="ejercicio">

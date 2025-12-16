@@ -121,10 +121,12 @@ const esperarISaludar = (nombre, callback) => {
 const processarElements = (array, callback) => {
     if (!Array.isArray(array)) return showResult('El dato introducido debe ser un array');
 
+    let result = [];
     for (let i = 0; i < array.length; i++) {
         const element = array[i];
-        showResult(callback(element))
+        result.push(callback(element))
     }
+    showResult(result)
 }
 
 
@@ -176,7 +178,7 @@ let [a, b, ...resto] = array
 
 // Ejercicio 1.4.5
 // Spread en Funcions: Crea una funció que accepti tres arguments. Després, crea una array amb tres elements i crida la funció utilitzant l'operador spread amb aquesta array.
-const tresElementos = (a, b, c) => showResult(a, b, c)
+const encadenarElementos = (a, b, c) => showResult(a + b + c);
 
 let arrayTres = [1, 2, 3]
 
@@ -304,7 +306,7 @@ const printHastaCinco = array => {
 const printValueIndex = array => {
     if (!Array.isArray(array)) return showResult('El dato introducido debe ser un array');
     for (let [index, element] of array.entries()) {
-        showResult(index, element)
+        showResult([index, element])
     }
 }
 
@@ -321,7 +323,7 @@ let promise = new Promise(resolve => {
 
 const printPromise = () => {
     let promise = new Promise(resolve => { setTimeout(() => resolve('Hola mundo'), 2000)});
-    promise.then(console.log)
+    promise.then(showResult)
 }
 
 // Ejercicio 1.7.3
@@ -334,7 +336,7 @@ const crearPromesa2 = () => {
             input == 'Hola' ? resolve('resolve') : reject('reject');
         }, 2000);
     })
-    promise2.then(console.log, alert)
+    promise2.then(showResult, alert)
 }
 
 // Ejercicio 1.7.4
