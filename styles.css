@@ -1,7 +1,6 @@
 body {
     padding: 3rem;
     font-size: large;
-    width: 1200px;
     margin: auto;
 }
 
@@ -24,12 +23,6 @@ body {
     justify-content: center;
     gap: 4rem;
     margin: 2rem;
-}
-
-pre {
-    background-color: rgb(204, 204, 204);
-    border-radius: 5px;
-    padding: 1rem;
 }
 
 button {
