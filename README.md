@@ -2,6 +2,10 @@
 
 A collection of JavaScript exercises focused on arrow functions, ternary operators, and callbacks. This project demonstrates modern JavaScript ES6+ features through interactive examples.
 
+## Live Demo
+
+🔗 [View Live Demo](https://it-springs.crbarrio.es/assets/demos/spring2_1/)
+
 ## 📋 Description
 
 This project contains a series of exercises covering fundamental JavaScript concepts:
